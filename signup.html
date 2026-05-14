@@ -13,8 +13,9 @@
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
             <a href="cart.html">Cart</a>
-            <a href="login.html">Login</a>
-            <a href="signup.html">Sign Up</a>
+            <a href="login.html" id="nav-login">Login</a>
+            <a href="signup.html" id="nav-signup">Sign Up</a>
+            <a href="#" id="nav-logout" style="display:none;" onclick="handleLogout()">Logout</a>
         </div>
     </div>
 
@@ -45,7 +46,7 @@
                 <input type="submit" value="sign Up" />
             </div>
             <div class="form-group">
-                <p>Already have an account? <a href="/login.html">Login</a></p>
+                <p>Already have an account? <a href="login.html">Login</a></p>
             </div>
             
         </form>
@@ -53,27 +54,46 @@
 </body>
 </html>
 <script>
+    
+    // If already logged in, redirect to products
+    if (localStorage.getItem('isLoggedIn') === 'true') {
+        window.location.href = 'products.html';
+    }
+ 
+    function updateNavbar() {
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        document.getElementById('nav-login').style.display = isLoggedIn ? 'none' : 'inline';
+        document.getElementById('nav-signup').style.display = isLoggedIn ? 'none' : 'inline';
+        document.getElementById('nav-logout').style.display = isLoggedIn ? 'inline' : 'none';
+    }
+ 
+    function handleLogout() {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('cart');
+        window.location.href = 'login.html';
+    }
+ 
+    updateNavbar();
+ 
     document.getElementById('signup-form').addEventListener('submit', handleSignUp);
-
-    function handleSignUp(event){
+ 
+    function handleSignUp(event) {
         event.preventDefault();
-
+ 
         const name = document.getElementById('name').value;
         const email = document.getElementById('email').value;
         const password = document.getElementById('password').value;
         const confirmPassword = document.getElementById('confirm-password').value;
-
-        if(password !== confirmPassword) {
-            alert("passwords do not match!");
+ 
+        if (password !== confirmPassword) {
+            alert("Passwords do not match!");
             return;
         }
-
-        const userData = {
-            name,email,password
-        }
+ 
+        const userData = { name, email, password };
         localStorage.setItem('userDetails', JSON.stringify(userData));
-        alert('SignUp Successful');
-        window.location.href ='login.html';
+        alert('Sign Up Successful! Please login.');
+        window.location.href = 'login.html';
     };
 
 </script> 

@@ -13,8 +13,9 @@
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
             <a href="cart.html">Cart</a>
-            <a href="login.html">Login</a>
-            <a href="signup.html">Sign Up</a>
+            <a href="login.html" id="nav-login">Login</a>
+            <a href="signup.html" id="nav-signup">Sign Up</a>
+            <a href="#" id="nav-logout" style="display: none;" onclick="handleLogout()">Logout</a>
         </div>
     </div>
 
@@ -33,27 +34,49 @@
                 <input type="submit"  value="Log in" />
             </div>
             <div class="form-group">
-                <p>Don't have an account? <a href="/signup.html">Sign Up</a></p>
+                <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
             </div>
         </form>
     </div>
 </body>
 </html>
 <script>
+    
+
+    // If already logged in, redirect to products
+    if (localStorage.getItem('isLoggedIn') === 'true') {
+        window.location.href = 'products.html';
+    }
+ 
+    function updateNavbar() {
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        document.getElementById('nav-login').style.display = isLoggedIn ? 'none' : 'inline';
+        document.getElementById('nav-signup').style.display = isLoggedIn ? 'none' : 'inline';
+        document.getElementById('nav-logout').style.display = isLoggedIn ? 'inline' : 'none';
+    }
+ 
+    function handleLogout() {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('cart');
+        window.location.href = 'login.html';
+    }
+ 
+    updateNavbar();
+ 
     document.getElementById('login-form').addEventListener('submit', handleLogin);
+ 
     function handleLogin(event) {
         event.preventDefault();
         const username = document.getElementById('username').value;
         const password = document.getElementById('password').value;
-
+ 
         const storedUser = JSON.parse(localStorage.getItem('userDetails'));
-        if(storedUser && storedUser.email === username  && storedUser.password === password) {
-            alert('login Successful');
+        if (storedUser && storedUser.email === username && storedUser.password === password) {
+            alert('Login Successful!');
             localStorage.setItem('isLoggedIn', 'true');
-            window.location.href = "products.html";
-        }
-        else {
-            alert('Invalid Username or Password');
+            window.location.href = 'products.html';
+        } else {
+            alert('Invalid Email or Password. Please try again.');
         }
     }
 </script>

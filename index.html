@@ -3,10 +3,348 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OneShop</title>
+    <title>OneShop — Shop Everything, Everywhere</title>
     <link rel="stylesheet" href="./styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ─── Reset & Base ─── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f9f7f4;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+ 
+        /* ─── Navbar Override ─── */
+        .navbar {
+            background: #1a1a1a;
+            padding: 16px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+        .logo-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: #e8c97e;
+            letter-spacing: 1px;
+        }
+        .navbar-menu a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: #ccc;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: all 0.2s;
+        }
+        .navbar-menu a:hover {
+            background: #e8c97e;
+            color: #1a1a1a;
+        }
+ 
+        /* ─── Hero ─── */
+        .hero {
+            min-height: 90vh;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(232,201,126,0.15) 0%, transparent 70%);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(232,201,126,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(232,201,126,0.15);
+            border: 1px solid rgba(232,201,126,0.4);
+            color: #e8c97e;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-bottom: 28px;
+            animation: fadeDown 0.6s ease both;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            text-align: center;
+            animation: fadeDown 0.6s ease 0.1s both;
+        }
+        .hero h1 span { color: #e8c97e; }
+        .hero p {
+            font-size: 1.15rem;
+            color: #aaa;
+            line-height: 1.7;
+            max-width: 520px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+            animation: fadeDown 0.6s ease 0.2s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeDown 0.6s ease 0.3s both;
+        }
+        .btn-primary {
+            background: #e8c97e;
+            color: #1a1a1a;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+        .btn-primary:hover {
+            background: #f0d896;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(232,201,126,0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            border-color: #e8c97e;
+            color: #e8c97e;
+            transform: translateY(-2px);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-top: 60px;
+            flex-wrap: wrap;
+            animation: fadeDown 0.6s ease 0.4s both;
+        }
+        .stat { text-align: center; }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e8c97e;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+ 
+        /* ─── Marquee Strip ─── */
+        .marquee-strip {
+            background: #e8c97e;
+            padding: 14px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-inner {
+            display: inline-flex;
+            gap: 40px;
+            animation: marquee 20s linear infinite;
+        }
+        .marquee-item {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #1a1a1a;
+        }
+        .marquee-dot { color: rgba(26,26,26,0.4); }
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+ 
+        /* ─── Categories ─── */
+        .section { padding: 80px 40px; }
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #e8c97e;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.2;
+            margin-bottom: 48px;
+        }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .category-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            text-decoration: none;
+            display: block;
+        }
+        .category-card:hover {
+            border-color: #e8c97e;
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+        }
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+        .category-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+        .category-count {
+            font-size: 0.8rem;
+            color: #999;
+        }
+ 
+        /* ─── Features ─── */
+        .features-section {
+            background: #1a1a1a;
+            padding: 80px 40px;
+        }
+        .features-section .section-title { color: #fff; }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 32px 24px;
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            background: rgba(232,201,126,0.08);
+            border-color: rgba(232,201,126,0.3);
+            transform: translateY(-4px);
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .feature-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .feature-desc {
+            font-size: 0.88rem;
+            color: #888;
+            line-height: 1.6;
+        }
+ 
+ 
+ 
+ 
+ 
+ 
+        /* ─── Footer ─── */
+        footer {
+            background: #1a1a1a;
+            color: #888;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.85rem;
+        }
+        footer span { color: #e8c97e; }
+ 
+        /* ─── Animations ─── */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+ 
+        /* ─── Responsive ─── */
+        @media (max-width: 768px) {
+            .section, .features-section { padding: 60px 20px; }
+            .deals-banner { padding: 40px 28px; text-align: center; justify-content: center; }
+            .hero-stats { gap: 24px; }
+        }
+    </style>
 </head>
 <body>
+ 
+    <!-- Navbar -->
     <header>
         <nav class="navbar">
             <a href="#" class="logo-name">OneShop</a>
@@ -14,19 +352,157 @@
                 <a href="index.html">Home</a>
                 <a href="products.html">Products</a>
                 <a href="cart.html">Cart</a>
-                <a href="login.html">Login</a>
-                <a href="signup.html">Sign Up</a>
+                <a href="login.html" id="nav-login">Login</a>
+                <a href="signup.html" id="nav-signup">Sign Up</a>
+                <a href="#" id="nav-logout" style="display:none;" onclick="handleLogout()">Logout</a>
             </div>
         </nav>
     </header>
-    <main>
-        <h1>Welcome to OneShop</h1>
-        <p>Explore our wide range of products and enjoy seamless shopping!</p>
-    </main>
-
+ 
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">✦ New Arrivals Every Week</div>
+            <h1>Shop <span>Smarter</span>,<br>Live Better</h1>
+            <p>Discover thousands of premium products at unbeatable prices. From fashion to electronics — everything you need, all in one place.</p>
+            <div class="hero-buttons">
+                <a href="products.html" class="btn-primary">🛍️ Shop Now</a>
+                <a href="signup.html" class="btn-secondary">Create Account →</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Satisfaction</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Marquee -->
+    <div class="marquee-strip">
+        <div class="marquee-inner">
+            <span class="marquee-item">Free Shipping</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">New Arrivals</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Best Prices</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Secure Checkout</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Top Brands</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Easy Returns</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Members Only Deals</span><span class="marquee-dot">✦</span>
+            <!-- duplicate for seamless loop -->
+            <span class="marquee-item">Free Shipping</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">New Arrivals</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Best Prices</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Secure Checkout</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Top Brands</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Easy Returns</span><span class="marquee-dot">✦</span>
+            <span class="marquee-item">Members Only Deals</span><span class="marquee-dot">✦</span>
+        </div>
+    </div>
+ 
+    <!-- Categories -->
+    <section class="section fade-in">
+        <div style="max-width:1100px; margin:0 auto;">
+            <div class="section-label">Browse By</div>
+            <div class="section-title">Shop By Category</div>
+            <div class="categories-grid">
+                <a href="products.html" class="category-card">
+                    <span class="category-icon">👔</span>
+                    <div class="category-name">Men's Clothing</div>
+                    <div class="category-count">Tops, Jackets & More</div>
+                </a>
+                <a href="products.html" class="category-card">
+                    <span class="category-icon">👗</span>
+                    <div class="category-name">Women's Clothing</div>
+                    <div class="category-count">Dresses, Tops & More</div>
+                </a>
+                <a href="products.html" class="category-card">
+                    <span class="category-icon">💎</span>
+                    <div class="category-name">Jewellery</div>
+                    <div class="category-count">Rings, Necklaces & More</div>
+                </a>
+                <a href="products.html" class="category-card">
+                    <span class="category-icon">📱</span>
+                    <div class="category-name">Electronics</div>
+                    <div class="category-count">Gadgets, Accessories & More</div>
+                </a>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Features -->
+    <section class="features-section fade-in">
+        <div style="max-width:1100px; margin:0 auto; text-align:center;">
+            <div class="section-label" style="color:#e8c97e;">Why OneShop</div>
+            <div class="section-title">Everything You Need,<br>Nothing You Don't</div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🚚</span>
+                <div class="feature-title">Fast Delivery</div>
+                <div class="feature-desc">Get your orders delivered quickly right to your doorstep with real-time tracking.</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔒</span>
+                <div class="feature-title">Secure Payments</div>
+                <div class="feature-desc">Your data is always protected. Shop with confidence with our secure checkout.</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">↩️</span>
+                <div class="feature-title">Easy Returns</div>
+                <div class="feature-desc">Not satisfied? Return any product within 30 days — no questions asked.</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🏷️</span>
+                <div class="feature-title">Best Prices</div>
+                <div class="feature-desc">We guarantee the best prices on all products. Find cheaper? We'll match it.</div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 <span>OneShop</span>. Built with ❤️ by Dileep. All rights reserved.</p>
+    </footer>
+ 
     <script>
-        
+        // Navbar auth
+        function updateNavbar() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            document.getElementById('nav-login').style.display = isLoggedIn ? 'none' : 'inline';
+            document.getElementById('nav-signup').style.display = isLoggedIn ? 'none' : 'inline';
+            document.getElementById('nav-logout').style.display = isLoggedIn ? 'inline' : 'none';
+        }
+ 
+        function handleLogout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('cart');
+            window.location.href = 'login.html';
+        }
+ 
+        updateNavbar();
+ 
+        // Scroll fade-in
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+ 
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
     </script>
 </body>
 </html>
-
