@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <a href="#" class="logo-name">OneShop</a>
+        <div class="navbar-menu">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+        </div>
+    </div>
+
+    <div class="login-container">
+        <h2>Login</h2>
+        <form  id="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" required />
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"  required/>
+            </div>
+            <div class="form-group">
+                <input type="submit"  value="Log in" />
+            </div>
+            <div class="form-group">
+                <p>Don't have an account? <a href="/signup.html">Sign Up</a></p>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+<script>
+    document.getElementById('login-form').addEventListener('submit', handleLogin);
+    function handleLogin(event) {
+        event.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        const storedUser = JSON.parse(localStorage.getItem('userDetails'));
+        if(storedUser && storedUser.email === username  && storedUser.password === password) {
+            alert('login Successful');
+            localStorage.setItem('isLoggedIn', 'true');
+            window.location.href = "products.html";
+        }
+        else {
+            alert('Invalid Username or Password');
+        }
+    }
+</script>

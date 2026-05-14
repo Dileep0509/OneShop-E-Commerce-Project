@@ -1,0 +1,357 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    width: 100%; /* Ensure full width */
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: #333;
+    color: white;
+    width: 100%; /* Full width */
+}
+
+.logo-name {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.5rem;
+}
+
+.navbar-menu {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #fff;
+    padding: 5px 10px;
+}
+
+.navbar a:hover {
+    background-color: #575757;
+}
+
+/* Headings */
+h1 {
+    text-align: center;
+    margin: 20px 0;
+    color: #333;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Signup and Login Containers */
+.signup-container,
+.login-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 20px auto;
+    max-width: 400px; /* Limits width on larger screens */
+}
+
+.form-group {
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+input[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    background-color: #4CAF50;
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #45a059;
+}
+
+.form-group p {
+    font-size: 14px;
+    text-align: center;
+    color: #666;
+}
+
+.form-group p a {
+    color: #4CAF50;
+    text-decoration: none;
+}
+
+.form-group p a:hover {
+    text-decoration: underline;
+}
+
+/* Products */
+#products-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr; /* Reverts to your original 4-column layout */
+    gap: 10px;
+    padding: 10px;
+}
+
+.productCard {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+.productCard img {
+    height: 250px; /* Reverts to your fixed height */
+    width: 100%;
+}
+
+/* Additional Product Card Styling */
+.productTitle {
+    font-size: 1rem;
+    margin: 10px 0;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.productPrice,
+.productCategory {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.addToCart {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.addToCart:hover {
+    background-color: #45a059;
+}
+
+/* Responsive Adjustments for Products */
+@media (max-width: 1024px) {
+    #products-container {
+        grid-template-columns: 1fr 1fr 1fr; /* 3 columns on tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    #products-container {
+        grid-template-columns: 1fr 1fr; /* 2 columns on smaller tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    #products-container {
+        grid-template-columns: 1fr; /* 1 column on phones */
+    }
+
+    .productCard img {
+        height: 200px; /* Reduce image height on very small screens */
+    }
+}
+
+/* Cart */
+#cart-container {
+    margin: 20px 0;
+    padding: 10px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd;
+    padding: 10px;
+    gap: 10px; /* Adds space between flex items */
+}
+
+.cart-item img {
+    width: 50px; /* Keeps your original size */
+    height: auto;
+    margin-right: 15px; /* Adds space after the image */
+}
+
+.cart-item span {
+    flex: 1; /* Allows the product name to grow and take available space */
+    text-align: left;
+    overflow-wrap: break-word; /* Prevents long titles from overflowing */
+    word-wrap: break-word;
+    max-width: 200px; /* Limits width for readability */
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 15px; /* Adds space before the price */
+}
+
+.quantity-controls button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.quantity-controls button:hover {
+    background-color: #45a059;
+}
+
+.cart-item button {
+    background-color: #ff4444;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-left: 10px; /* Adds space before the remove button */
+}
+
+.cart-item button:hover {
+    background-color: #cc0000;
+}
+
+/* Responsive Adjustments for Cart */
+@media (max-width: 768px) {
+    .cart-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px; /* Increases gap on mobile for better readability */
+    }
+
+    .cart-item img {
+        width: 100px; /* Larger image on mobile for visibility */
+        margin-right: 0; /* Removes margin since it’s stacked */
+        margin-bottom: 10px; /* Adds space below image */
+    }
+
+    .cart-item span {
+        max-width: 100%; /* Full width on mobile */
+        margin-bottom: 10px; /* Space before quantity controls */
+    }
+
+    .quantity-controls {
+        margin-right: 0; /* Removes margin since it’s stacked */
+        margin-bottom: 10px; /* Space before price */
+    }
+
+    .cart-item button {
+        margin-left: 0; /* Removes margin since it’s stacked */
+    }
+}
+
+@media (max-width: 480px) {
+    .cart-item button,
+    .quantity-controls button {
+        padding: 3px 8px;
+        font-size: 12px;
+    }
+}
+
+/* Search Container (Optional, if needed for Products Page) */
+.search-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+#search-input,
+#category-filter {
+    padding: 10px;
+    width: 100%;
+    max-width: 200px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+@media (max-width: 768px) {
+    .search-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #search-input,
+    #category-filter {
+        max-width: 100%;
+    }
+}
+
+/* New Media Query for Mobile (up to 480px) - Fixes Navbar and Gap */
+@media (max-width: 480px) {
+    .navbar {
+        flex-direction: column;
+        padding: 10px;
+    }
+    .navbar-menu {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        gap: 5px;
+    }
+    .navbar-menu a {
+        display: block;
+        padding: 8px;
+    }
+    .logo-name {
+        margin-bottom: 10px;
+    }
+    /* Ensure no right gap */
+    body, html, main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+    #products-container, .productCard {
+        width: 100%;
+        padding: 0;
+    }
+}
+
